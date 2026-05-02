@@ -1,0 +1,35 @@
+/* Royal theme, Times New Roman */
+@import url('https://fonts.googleapis.com/css2?family=Times+New+Roman:ital,wght@0,400;0,700;1,400&display=swap');
+:root{
+  --royal-deep:#2b0b3b;
+  --royal-gold:#c9a13a;
+  --muted:#f7f5f8;
+  --text:#111;
+}
+*{box-sizing:border-box;font-family:'Times New Roman', serif;}
+body{background:var(--muted);color:var(--text);margin:0;padding:0;}
+.container{max-width:1100px;margin:0 auto;padding:18px;}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0;}
+.brand{color:var(--royal-gold);margin:0;font-size:28px;font-weight:700;letter-spacing:1px;}
+.site-header{background:linear-gradient(90deg,var(--royal-deep),#3b0f4a);color:white;padding:10px 0;box-shadow:0 4px 12px rgba(0,0,0,0.15);}
+.nav a{color:#fff;text-decoration:none;margin-left:14px;padding:6px 10px;border-radius:6px;}
+.nav a:hover{background:rgba(255,255,255,0.06);}
+.main-content{padding:22px 0;}
+.card{background:white;border-radius:10px;padding:18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(43,11,59,0.06);}
+.table{width:100%;border-collapse:collapse;}
+.table th,.table td{padding:8px;border-bottom:1px solid #eee;text-align:left;}
+.actions{margin-bottom:10px;}
+.btn{background:var(--royal-deep);color:var(--royal-gold);padding:8px 12px;text-decoration:none;border-radius:6px;border:none;cursor:pointer;}
+.btn:hover{opacity:0.95;}
+.btn-outline{background:transparent;border:1px solid var(--royal-deep);color:var(--royal-deep);}
+.input{width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;margin-bottom:8px;}
+.form-row{display:flex;gap:8px;}
+.alert{background:#ffefc8;padding:8px;border:1px solid #f0d07a;border-radius:6px;color:#6b4a00;}
+label{display:block;margin-bottom:6px;font-weight:600;}
+.mono{font-family:monospace;}
+.site-footer{background:#fff;padding:12px 0;border-top:1px solid #eee;margin-top:22px;}
+.labels{display:flex;flex-wrap:wrap;}
+.label{width:280px;height:120px;border:1px solid #ddd;border-radius:6px;padding:10px;margin:6px;text-align:center;background:#fff;}
+.label-title{font-weight:700;}
+.label-price{font-size:16px;margin:6px 0;}
+.label-code{margin-top:6px;font-weight:700;}

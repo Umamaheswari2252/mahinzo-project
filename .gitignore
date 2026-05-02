@@ -1,0 +1,41 @@
+# Mahinzo - Files to ignore in version control
+
+# Debug Logs (Sensitive Data)
+*_debug.log
+barcode_debug.log
+otp_debug.log
+transaction_debug.log
+
+# Database backups
+*.sql
+*.sql.gz
+
+# Composer
+vendor/
+composer.lock
+
+# Environment files
+.env
+.env.local
+
+# Uploads
+uploads/*
+!uploads/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# Temporary files
+*.tmp
+*.log
+*.cache
+
+# Node.js dependencies
+node_modules/

@@ -1,0 +1,54 @@
+/* Responsive styles for split banners and product sections */
+@media (max-width: 1400px) {
+  .split-banner-section {
+    max-width: 100vw;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+@media (max-width: 900px) {
+  .split-banner-section {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .split-banner {
+    min-height: 180px;
+    padding: 24px 12px;
+  }
+}
+@media (max-width: 600px) {
+  .split-banner-section {
+    gap: 12px;
+  }
+  .split-banner {
+    min-height: 120px;
+    padding: 12px 6px;
+    border-radius: 12px;
+  }
+  .split-banner h2 {
+    font-size: 1.2rem !important;
+  }
+  .split-banner button {
+    font-size: 1rem !important;
+    padding: 8px 16px !important;
+  }
+}
+
+/* Product section responsive */
+@media (max-width: 900px) {
+  .product-section-header h2 {
+    font-size: 1.3rem;
+  }
+  .product-row {
+    gap: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .product-section-header h2 {
+    font-size: 1rem;
+  }
+  .product-card {
+    min-width: 120px;
+    font-size: 0.9rem;
+  }
+}

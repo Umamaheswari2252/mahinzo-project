@@ -1,0 +1,1864 @@
+/* =========================================================
+   MAHINZO FRONTEND – FLIPKART STYLE CATEGORY UI
+========================================================= */
+
+/* ---------- BRAND VARIABLES ---------- */
+:root {
+    --brand-orange: #F7941D
+;   /* 🔥 Logo exact orange */
+    --brand-purple: #5A3D99;   /* 🔥 Logo purple */
+    --brand-white: #FFFFFF;
+
+    --bg-light: #FFF8EE;
+    --border-light: #E5E7EB;
+    --text-dark: #1F2937;
+}
+
+
+/* ---------- RESET ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: "Times New Roman", Times, serif;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- HEADER ---------- */
+.site-header {
+    position: fixed;          /* 🔥 ALWAYS VISIBLE */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;            /* 🔥 ABOVE EVERYTHING */
+    background: var(--brand-orange);
+    padding: 12px 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+body {
+    padding-top: 72px;   /* adjust to header height */
+}
+
+
+.header-inner {
+    width: 100%;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.search-box input {
+    width: 320px;
+    padding: 8px 10px;
+    border-radius: 4px;
+    border: none;
+    outline: none;
+}
+
+.cart-link {
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* ---------- PAGE CONTENT ---------- */
+.page-content {
+    flex: 1;
+    padding: 20px;
+}
+/* ===== BRAND (LOGO + NAME) ===== */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.brand-logo {
+    height: 36px;      /* adjust if needed */
+    width: auto;
+}
+
+.brand-text {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: bold;
+    font-family: "Times New Roman", Times, serif;
+}
+
+/* ================= SHOP CATEGORY BAR – 90% WIDTH ================= */
+
+.category-bar {
+    display: flex;
+    justify-content: center;
+    gap: 36px;
+
+    width: 90%;              /* 🔥 THIS IS THE KEY */
+    max-width: 1400px;       /* optional – keeps it neat on big screens */
+    margin: 0 auto;          /* center horizontally */
+
+    padding: 22px 10px;
+    background: #fff;
+
+    border-bottom: 3px solid var(--brand-orange);
+}
+
+
+/* EACH CATEGORY */
+.category-item {
+    position: relative;
+    width: 130px;
+    text-align: center;
+}
+
+/* CATEGORY IMAGE */
+.category-item img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--brand-orange);
+    background: #fff;
+    margin: 0 auto 8px;
+    display: block;
+}
+
+/* CATEGORY NAME + ARROW (SAME LINE) */
+.category-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--brand-purple);
+    cursor: pointer;
+}
+
+/* DROPDOWN ARROW */
+.dropdown-arrow {
+    font-size: 13px;
+    color: #555;
+    transition: transform 0.2s ease;
+}
+
+/* Rotate arrow on hover */
+.category-item:hover .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* =========================================================
+   SUB CATEGORY DROPDOWN (NO SHAKE)
+========================================================= */
+.sub-category-box {
+    display: none;
+    position: absolute;
+    top: 135%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 230px;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    z-index: 999;
+    padding: 8px 0;
+}
+
+/* Show dropdown */
+.category-item:hover .sub-category-box {
+    display: block;
+}
+
+/* Sub links */
+.sub-category-box a {
+    display: block;
+    padding: 10px 16px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    white-space: nowrap;
+}
+
+.sub-category-box a:hover {
+    background: var(--brand-orange);
+    color: #fff;
+}
+
+/* =========================================================
+   BANNER
+========================================================= */
+.home-banner {
+    margin: 20px 0;
+}
+
+.home-banner img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* =========================================================
+   PRODUCTS
+========================================================= */
+.section-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--brand-purple);
+    margin: 20px 0 10px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); /* 🔥 BIGGER CARD */
+    gap: 22px;
+}
+
+.product-card {
+    background: #fff;
+    padding: 16px;          /* 🔥 more space */
+    border-radius: 12px;
+     display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* 🔥 FIX */
+    text-decoration: none;
+    color: var(--text-dark);
+
+    border: 1px solid rgba(247, 148, 29, 0.45); /* 🔶 light Mahinzo orange */
+
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.product-card:hover {
+    border-color: var(--brand-orange);  /* solid orange on hover */
+    box-shadow: 0 6px 18px rgba(247, 148, 29, 0.25);
+}
+
+.product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(91,63,153,0.25);
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px;          /* 🔥 BIGGER IMAGE */
+    object-fit: cover;     /* 🔥 Dukaan style fill */
+    border-radius: 10px;
+    background: #f5f5f5;
+}
+/* ================= FEATURED / PRODUCT SECTIONS – 90% WIDTH ================= */
+
+.featured-wrap {
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto 60px;
+}
+.section-title {
+    width: 90%;
+    max-width: 1400px;
+    margin: 40px auto 16px;
+}
+
+
+/* =========================================================
+   PRODUCT NAME – CENTER & BIGGER
+========================================================= */
+
+.product-name {
+    text-align: center;          /* ✅ center */
+    font-size: 22px;             /* ✅ bigger */
+    font-weight: 700;            /* ✅ bold */
+    line-height: 1.4;
+
+    margin: 10px 0 6px;
+    color: var(--text-dark);
+}
+
+
+/* =========================================================
+   PRODUCT PRICE – CENTER ALIGN
+========================================================= */
+
+.price {
+    text-align: center;          /* ✅ center */
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--brand-purple);
+    margin: 4px 0 6px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.site-footer {
+    background: var(--brand-orange);
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 768px) {
+    .category-bar {
+        gap: 18px;
+        overflow-x: auto;
+    }
+
+    .search-box input {
+        width: 180px;
+    }
+
+    .home-banner img {
+        height: 180px;
+    }
+}
+/* =================================================
+   FINAL FIX – DROPDOWN + HORIZONTAL ONE LINE
+================================================= */
+
+/* CATEGORY ITEM */
+.category-item {
+    position: relative;
+    min-width: 130px;
+    text-align: center;
+}
+
+/* IMAGE */
+.category-item img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--brand-orange);
+    background: #fff;
+    margin: 0 auto 6px;
+    display: block;
+}
+
+/* NAME + ARROW */
+.category-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--brand-purple);
+    cursor: pointer;
+}
+
+/* ARROW */
+.dropdown-arrow {
+    font-size: 12px;
+    transition: transform 0.2s ease;
+}
+
+.category-item:hover .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* DROPDOWN – NO GAP */
+.sub-category-box {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 220px;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+    z-index: 999;
+    padding: 6px 0;
+}
+
+.category-item:hover .sub-category-box,
+.sub-category-box:hover {
+    display: block;
+}
+
+.sub-category-box a {
+    display: block;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    text-decoration: none;
+}
+
+.sub-category-box a:hover {
+    background: var(--brand-orange);
+    color: #fff;
+}
+
+
+
+/* =========================================================
+   FLIPKART HOME SECTIONS – ONE HORIZONTAL LINE (FIXED)
+========================================================= */
+
+.fk-row {
+    display: flex;
+    gap: 18px;
+
+    flex-wrap: nowrap;       /* 🔥 KEY LINE */
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 10px 0 20px;
+}
+
+/* Scrollbar (optional) */
+.fk-row::-webkit-scrollbar {
+    height: 6px;
+}
+.fk-row::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+/* Card */
+.fk-card {
+    min-width: 200px;
+    background: #fff;
+    border-radius: 6px;
+    text-align: center;
+    text-decoration: none;
+    padding: 10px;
+    border: 1px solid #eee;
+
+    flex: 0 0 auto;          /* 🔥 NEVER GO NEXT LINE */
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.fk-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.fk-card img {
+    width: 100%;
+    height: 140px;          /* 🔥 BIGGER IMAGE */
+    object-fit: cover;     /* Dukaan style */
+    border-radius: 12px;
+    background: #f5f5f5;
+}
+
+
+.fk-card-name {
+    margin-top: 10px;
+    font-size: 20px;     /* 🔥 15 → 20 */
+    font-weight: 700;    /* 🔥 bold */
+    color: var(--brand-purple);
+    text-align: center;
+}
+
+/* ================= HOME CATEGORY SECTIONS – 90% WIDTH ================= */
+
+.fk-section {
+    width: 90%;                 /* 🔥 KEY */
+    max-width: 1400px;          /* optional but recommended */
+    margin: 24px auto;          /* center horizontally */
+     position: relative;   /* 🔥 THIS IS THE KEY LINE */
+    background: #ffffff;
+    padding: 14px 16px 18px;
+
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+/* Ensure swiper respects section width */
+.fk-section .fk-swiper {
+    width: 100%;
+    overflow: hidden;
+}
+
+.fk-section-header {
+    margin-bottom: 14px;
+}
+
+.fk-section-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--brand-purple);
+}
+.fk-row {
+    display: flex;
+    gap: 22px;
+
+    flex-wrap: nowrap;      /* 🔥 NEVER GO NEXT LINE */
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding-bottom: 10px;
+}
+.fk-card {
+    min-width: 240px;       /* 🔥 BIGGER CARD */
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid #eee;
+
+    flex: 0 0 auto;         /* 🔥 STAYS IN ONE LINE */
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.fk-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.fk-card img {
+    width: 100%;
+    height: 140px;          /* 🔥 BIGGER IMAGE */
+    object-fit: cover;     /* Dukaan style */
+    border-radius: 12px;
+    background: #f5f5f5;
+}
+
+.fk-card-name {
+    margin-top: 10px;
+    font-size: 20px;     /* 🔥 15 → 20 */
+    font-weight: 700;    /* 🔥 bold */
+    color: var(--brand-purple);
+    text-align: center;
+}
+
+/* =========================================================
+   SUB-CATEGORY ROW ARROWS (< >)
+========================================================= */
+
+.fk-row-wrap {
+    position: relative;
+}
+
+.fk-row {
+    overflow-x: auto;
+    scrollbar-width: none;      /* Firefox */
+    scroll-behavior: smooth;
+}
+
+.fk-row::-webkit-scrollbar {
+    display: none;              /* Chrome */
+}
+
+/* Arrow buttons */
+.fk-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.fk-arrow.left {
+    left: -18px;
+}
+
+.fk-arrow.right {
+    right: -18px;
+}
+
+.fk-arrow:hover {
+    background: var(--brand-orange);
+    color: #fff;
+}
+
+/* Mobile: swipe only */
+@media (max-width: 768px) {
+    .fk-arrow {
+        display: none;
+    }
+}
+.swiper-slide {
+    width: auto;
+}
+/* ===== Swiper fix: show multiple products in a row ===== */
+.fk-swiper {
+    width: 100%;
+}
+
+.fk-swiper .swiper-wrapper {
+    align-items: stretch;
+}
+
+.fk-swiper .swiper-slide {
+    width: auto;          /* 🔥 THIS IS MOST IMPORTANT */
+    flex-shrink: 0;
+}
+/* =========================================================
+   FIX CARD ALIGNMENT UNDER CATEGORY TITLES (SWIPER)
+========================================================= */
+
+/* Ensure swiper does not center items */
+.fk-swiper {
+    padding: 0;                 /* no extra spacing */
+}
+
+/* Align slides from the left, not center */
+.fk-swiper .swiper-wrapper {
+    align-items: flex-start;    /* 🔥 KEY LINE */
+}
+
+/* Each slide behaves like old fk-row item */
+.fk-swiper .swiper-slide {
+    display: flex;
+    align-items: stretch;
+}
+
+/* Card layout exactly same as before */
+.fk-swiper .fk-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+/* =========================================================
+   SWIPER ARROWS – ORANGE SMALL BOX (PROFESSIONAL)
+========================================================= */
+
+.fk-swiper .swiper-button-next,
+.fk-swiper .swiper-button-prev {
+    width: 36px;
+    height: 36px;
+    background: var(--brand-orange);     /* ORANGE BOX */
+    border-radius: 6px;                  /* small box */
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+}
+
+.fk-swiper .swiper-button-next::after,
+.fk-swiper .swiper-button-prev::after {
+    font-size: 18px;                     /* arrow size */
+    font-weight: 900;                    /* 🔥 BOLD arrow */
+    color: #ffffff;                      /* white arrow */
+}
+
+/* Slight hover effect */
+.fk-swiper .swiper-button-next:hover,
+.fk-swiper .swiper-button-prev:hover {
+    background: #e67e00;                 /* darker orange */
+}
+/* =========================================================
+   FIX PRODUCT IMAGE SIZE (UNIFORM FOR ALL PRODUCTS)
+========================================================= */
+
+/* Fixed image box inside card */
+.fk-card img {
+    width: 100%;
+    height: 140px;          /* SAME HEIGHT FOR ALL */
+    object-fit: cover;     /* 🔥 fills box uniformly */
+    border-radius: 8px;    /* soft edges */
+    background: #f8f8f8;   /* neutral background */
+}
+/* =========================================================
+   LIGHT ORANGE BORDER AROUND PRODUCT CARDS
+========================================================= */
+
+.fk-card {
+    border: 1.5px solid rgba(247, 148, 29, 0.45); /* light orange */
+    border-radius: 10px;                          /* soft edges */
+    background: #fff;
+}
+
+/* Hover effect – subtle glow */
+.fk-card:hover {
+    border-color: var(--brand-orange);
+    box-shadow: 0 6px 14px rgba(247, 148, 29, 0.25);
+}
+/* =========================================================
+   FORCE ALL PRODUCT IMAGES TO SAME SIZE
+========================================================= */
+
+.fk-card img {
+    width: 100%;              /* same width for all */
+    height: 140px;            /* 🔥 fixed height */
+    object-fit: cover;        /* fills box uniformly */
+    border-radius: 8px;       /* soft edges */
+    background: #f3f3f3;      /* clean background */
+}
+/* =========================================================
+   SECTION HEADER – TITLE LEFT, VIEW ALL RIGHT
+========================================================= */
+
+.fk-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;  /* 🔥 pushes View All to right */
+    margin-bottom: 14px;
+}
+
+.fk-section-title {
+    margin: 0;                       /* remove default spacing */
+}
+
+/* View All button style */
+.fk-view-all {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--brand-orange);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(247, 148, 29, 0.4);
+    transition: background 0.2s, color 0.2s;
+}
+
+.fk-view-all:hover {
+    background: var(--brand-orange);
+    color: #ffffff;
+}
+/* =========================================================
+   ADD TO CART BUTTON – MAHINZO BRAND COLOR
+========================================================= */
+
+.add-to-cart-btn {
+    width: 100%;
+    margin-top: auto; /* 🔥 forces button to bottom */
+    padding: 10px 0;
+
+    background: var(--brand-purple);   /* ✅ LOGO BLUE/PURPLE */
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    border: none;
+    border-radius: 6px;               /* neat small box */
+    cursor: pointer;
+
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+/* Hover */
+.add-to-cart-btn:hover {
+    background: #4a3285;              /* slightly darker logo shade */
+}
+
+/* Click */
+.add-to-cart-btn:active {
+    transform: scale(0.97);
+}
+/* =========================================================
+   PRODUCT VIEW – PROFESSIONAL LAYOUT
+========================================================= */
+
+.product-view-container {
+    display: flex;
+    gap: 40px;
+
+    width: 90%;                 /* 🔥 KEY */
+    max-width: 1400px;          /* keeps neat on large screens */
+    margin: 30px auto;          /* center horizontally */
+
+    align-items: flex-start;
+}
+
+.product-image-box {
+    flex: 1;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(247,148,29,0.4);
+}
+
+.product-image-box img {
+    width: 100%;
+    max-width: 420px;
+    object-fit: contain;
+}
+
+.product-details-box {
+    flex: 2;
+    background: #fff;
+    padding: 24px;
+    border-radius: 8px;
+}
+
+.pv-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.pv-category {
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.pv-price {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--brand-purple);
+    margin: 16px 0;
+}
+
+.pv-section {
+    margin-bottom: 18px;
+}
+
+.pv-label {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.pv-variants {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pv-variant {
+    border: 1px solid #ccc;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.pv-variant input {
+    margin-right: 6px;
+}
+
+.pv-qty {
+    width: 90px;
+    padding: 8px;
+}
+
+.pv-add-cart {
+    margin-top: 20px;
+    width: 220px;
+    padding: 12px;
+    background: var(--brand-purple);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pv-add-cart:hover {
+    background: #4a3285;
+}
+
+.pv-description {
+    background: #fff;
+    padding: 24px;
+    border-radius: 8px;
+
+    width: 90%;                /* 🔥 SAME WIDTH */
+    max-width: 1400px;
+    margin: 30px auto;         /* center */
+}
+@media (max-width: 768px) {
+    .product-view-container {
+        flex-direction: column;
+        gap: 24px;
+        width: 95%;
+    }
+
+    .product-image-box img {
+        max-width: 100%;
+    }
+}
+
+/* =========================================================
+   FOOTER – MAHINZO
+========================================================= */
+
+.site-footer {
+    background: var(--brand-orange);
+    color: #fff;
+    margin-top: 40px;
+}
+
+.footer-top {
+    padding: 40px 20px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.footer-col h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.footer-logo img {
+    max-width: 160px;
+}
+
+.address,
+.contact-line {
+    font-size: 1px;
+    line-height: 1.6;
+}
+
+.social-list {
+    list-style: none;
+    padding: 0;
+}
+
+.social-list li {
+    margin-bottom: 6px;
+}
+
+.social-list a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.social-list a:hover {
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    text-align: center;
+    background: rgba(0,0,0,0.15);
+    padding: 12px;
+    font-size: 13px;
+}
+/* =========================================================
+   MAHINZO FOOTER – EXACT MATCH STYLE
+========================================================= */
+
+.mahinzo-footer {
+    background: var(--brand-orange);   /* ✅ EXACT Mahinzo orange */
+    padding: 35px 0;
+}
+
+
+.footer-inner {
+    max-width: 1200px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+
+    align-items: center;
+}
+
+/* LOGO */
+.logo-circle {
+    width: 120px;
+    height: 120px;
+    background: #ffffff;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-circle img {
+    width: 80px;
+    height: auto;
+}
+
+/* FOOTER COLUMNS */
+.footer-col h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f2a44;   /* dark blue like image */
+    margin-bottom: 10px;
+}
+
+.footer-col p {
+    font-size: 15px;
+    color: #1f2a44;
+    line-height: 1.6;
+    margin: 4px 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .footer-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .logo-circle {
+        margin: auto;
+    }
+}
+/* =========================================================
+   PRODUCT VIEW – RELATED PRODUCTS
+========================================================= */
+.pv-related-section {
+    width: 90%;                 /* 🔥 KEY */
+    max-width: 1400px;
+    margin: 40px auto;          /* center horizontally */
+}
+
+.pv-related-section h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--brand-purple);
+}
+
+.related-row {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.related-card {
+    min-width: 180px;
+    background: #fff;
+    border: 1px solid rgba(247,148,29,0.4);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-dark);
+}
+
+.related-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+}
+
+.related-name {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.related-price {
+    margin-top: 4px;
+    font-weight: 700;
+    color: var(--brand-purple);
+}
+.cart-link {
+    position: relative;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+/* Trolley icon */
+.cart-link i {
+    font-size: 30px;          /* size */
+    color: #ffffff;          /* PURE WHITE */
+}
+
+/* Count badge */
+.cart-count {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: #ff3b3b;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+/* =========================================================
+   🔥 FINAL OVERRIDE – BIG CATEGORY & SWIPER CARDS
+   (This MUST be at the VERY END)
+========================================================= */
+
+.fk-card {
+    min-width: 260px;      /* BIGGER FRAME */
+    padding: 18px;
+    border-radius: 14px;
+}
+
+.fk-card img {
+    height: 220px;         /* 🔥 BIG IMAGE */
+    object-fit: cover;
+    border-radius: 12px;
+}
+/* ================================
+   SMOOTH IMAGE ZOOM ON HOVER
+================================ */
+
+/* Wrap safety */
+.product-card img,
+.fk-card img {
+    transition: transform 0.35s ease;
+}
+
+/* Zoom effect */
+.product-card:hover img,
+.fk-card:hover img {
+    transform: scale(1.08);   /* 🔥 smooth zoom */
+}
+/* ================================
+   MOBILE IMAGE SIZE OVERRIDE
+================================ */
+@media (max-width: 768px) {
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 14px;
+    }
+
+    .product-card {
+        padding: 12px;
+        border-radius: 10px;
+    }
+
+    .product-card img {
+        height: 160px;     /* 🔥 smaller for mobile */
+    }
+
+    .fk-card {
+        min-width: 200px;  /* 🔥 swipe-friendly */
+        padding: 14px;
+    }
+
+    .fk-card img {
+        height: 150px;     /* 🔥 mobile size */
+    }
+
+    .fk-card-name,
+    .product-name {
+        font-size: 20px;
+    }
+}
+/* ================================
+   DESKTOP IMAGE SIZE (DEFAULT)
+================================ */
+
+.product-card img {
+    height: 220px;
+}
+
+.fk-card img {
+    height: 220px;
+}
+/* ================================
+   UNIFY INDEX + PRODUCT VIEW CARDS
+================================ */
+
+.related-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px;
+    border: 1px solid rgba(247,148,29,0.4);
+    min-width: 240px;
+    text-align: center;
+}
+
+.related-card img {
+    width: 100%;
+    height: 220px;     /* 🔥 SAME AS INDEX */
+    object-fit: cover;
+    border-radius: 10px;
+    background: #f5f5f5;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .related-card {
+        min-width: 200px;
+    }
+    .related-card img {
+        height: 150px;
+    }
+}
+/* =========================================
+   GLOBAL HORIZONTAL SCROLL – NO SCROLLBAR
+   (ALL PAGES)
+========================================= */
+
+/* Hide scrollbar everywhere */
+.related-row,
+.fk-row {
+    scrollbar-width: none;        /* Firefox */
+}
+
+.related-row::-webkit-scrollbar,
+.fk-row::-webkit-scrollbar {
+    display: none;                /* Chrome, Edge */
+}
+
+.scroll-wrap {
+    position: relative;
+    padding: 0 40px;   /* 🔥 CREATES SPACE FOR < > ARROWS */
+}
+
+
+/* Arrow buttons */
+.scroll-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.scroll-arrow.left {
+    left: 0;          /* 🔥 sits inside left gap */
+}
+
+.scroll-arrow.right {
+    right: 0;         /* 🔥 sits inside right gap */
+}
+
+.scroll-arrow:hover {
+    background: var(--brand-orange);
+    color: #ffffff;
+}
+
+/* Mobile – swipe only */
+@media (max-width: 768px) {
+    .scroll-arrow {
+        display: none;
+    }
+}
+
+/* Smooth image zoom */
+.product-card img,
+.related-card img {
+    transition: transform 0.35s ease;
+}
+
+.product-card:hover img,
+.related-card:hover img {
+    transform: scale(1.08);
+}
+/* =========================================
+   FIX RELATED PRODUCT LINK STYLES
+========================================= */
+
+/* Remove underline everywhere */
+.related-card a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Bigger product name */
+.related-name {
+    font-size: 16px;     /* 🔥 bigger */
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+/* Bigger price */
+.related-price {
+    font-size: 18px;     /* 🔥 bigger price */
+    font-weight: 700;
+    color: var(--brand-purple);
+    margin-top: 4px;
+}
+/* =========================================
+   RESET IMAGE VIEW – FLIPKART / AMAZON STYLE
+========================================= */
+
+/* Remove any fade / mask / gradient completely */
+.product-card img,
+.fk-card img,
+.related-card img,
+.product-image-box img {
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    background: none !important;
+    filter: none !important;
+}
+
+/* Standard e-commerce image style */
+.product-card img,
+.fk-card img,
+.related-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;      /* 🔥 Amazon / Flipkart */
+    border-radius: 10px;
+    display: block;
+}
+
+/* Product view main image */
+.product-image-box img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;    /* main product – clear view */
+    border-radius: 8px;
+}
+/* =========================================
+   FIX SECTION TITLE OVERLAP
+========================================= */
+
+.section-title {
+    position: relative;
+    z-index: 10;
+    margin-top: 50px;   /* 🔥 pushes title below previous section */
+    clear: both;
+}
+.scroll-wrap,
+.product-grid {
+    position: relative;
+    z-index: 1;
+}
+/* =========================================
+   SECTION GAP FIX (GLOBAL)
+========================================= */
+
+/* Space after every product grid */
+.product-grid {
+    margin-bottom: 60px;   /* 🔥 controls gap between sections */
+}
+
+/* Extra safety for section titles */
+.section-title {
+    margin-top: 50px;
+}
+/* =========================================
+   REMOVE UNDERLINE FROM PRODUCT CARDS
+   (NAME + PRICE + ALL CONTENT)
+========================================= */
+
+.product-card,
+.product-card * {
+    text-decoration: none !important;
+}
+
+.product-card a {
+    text-decoration: none !important;
+    color: inherit;
+}
+/* Remove underline from ALL product links globally */
+a {
+    text-decoration: none;
+}
+.price {
+    border-bottom: none !important;
+}
+/* 🔥 REMOVE ALL UNDERLINES INSIDE PRODUCT CARDS */
+.product-card a,
+.product-card a *,
+.related-card a,
+.related-card a * {
+    text-decoration: none !important;
+    color: inherit;
+}
+/* HEADER NAV BUTTONS */
+.header-nav {
+    display: flex;
+    gap: 14px;
+    margin-left: 20px;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+/* HEADER FLEX */
+.header-inner {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+.header-search {
+    margin: 0 auto;   /* 🔥 THIS CENTERS SEARCH */
+}
+
+/* LOGO */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.brand-logo {
+    height: 36px;
+}
+
+.brand-text {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* NAV */
+.header-nav {
+    display: flex;
+    gap: 18px;
+}
+
+.nav-btn {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+.nav-btn:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+/* SEARCH */
+.search-box {
+    margin-left: auto;
+}
+
+.search-box input {
+    width: 340px;
+    padding: 8px 10px;
+    border-radius: 4px;
+    border: none;
+    outline: none;
+}
+
+/* CART */
+.cart-link {
+    margin-left: auto;
+    position: relative;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.cart-link i {
+    font-size: 26px;
+}
+
+.cart-count {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: red;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+/* HEADER NAV LAYOUT */
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;              /* spacing between Home, Categories, Search */
+}
+
+/* SEARCH INSIDE HEADER */
+.header-search input {
+    width: 260px;           /* 🔥 adjust size */
+    padding: 8px 10px;
+    border-radius: 4px;
+    border: none;
+    outline: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .header-search input {
+        width: 160px;
+    }
+}
+/* =========================================================
+   🔒 HARD LOCK – MAHINZO PRODUCT GRID (FINAL OVERRIDE)
+   This block intentionally overrides ALL previous rules
+========================================================= */
+
+body .product-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 18px !important;
+    margin-bottom: 60px !important;
+}
+
+body .product-card {
+    background: #ffffff !important;
+    padding: 14px !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    border: 1px solid rgba(247,148,29,0.35) !important;
+}
+
+body .product-card img {
+    width: 100% !important;
+    height: 180px !important;
+    object-fit: cover !important;   /* ✅ IMPORTANT */
+    border-radius: 10px !important;
+    background: transparent !important;
+}
+
+/* TEXT CONSISTENCY */
+body .product-card .product-name {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    min-height: 38px !important;
+    margin-top: 8px !important;
+}
+
+body .product-card .price {
+    text-align: center !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    color: var(--brand-purple) !important;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* LARGE TABLET */
+@media (max-width: 1200px) {
+    body .product-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+    }
+}
+
+/* TABLET */
+@media (max-width: 992px) {
+    body .product-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    body .product-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 14px !important;
+    }
+
+    body .product-card img {
+        height: 150px !important;
+    }
+}
+/* =========================================
+   CART TOAST – PROFESSIONAL (WITH VIEW CART)
+========================================= */
+
+.cart-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #1f2937;          /* dark professional */
+    color: #ffffff;
+    padding: 14px 16px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    font-size: 14px;
+    z-index: 99999;
+
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+
+    transition: all 0.3s ease;
+}
+
+.cart-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.cart-toast-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Message */
+#cart-toast-msg {
+    font-weight: 600;
+}
+
+/* View Cart Button */
+.cart-toast-btn {
+    background: var(--brand-orange);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: background 0.2s ease;
+}
+
+.cart-toast-btn:hover {
+    background: #e67e00;
+}
+
+/* Error state */
+.cart-toast.error {
+    background: #b91c1c;
+}
+/* =========================================
+   CART PAGE – PROFESSIONAL LAYOUT
+========================================= */
+
+.cart-item-card {
+    background: #ffffff;
+    border: 1px solid rgba(247,148,29,0.35);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.cart-item-info {
+    flex: 2;
+}
+
+.cart-item-name {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.cart-item-variant {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.cart-item-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--brand-purple);
+}
+
+.cart-item-actions {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.cart-qty-input {
+    width: 70px;
+    padding: 6px;
+    font-size: 14px;
+}
+
+.cart-item-total {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.cart-remove-btn {
+    background: none;
+    border: none;
+    color: #b91c1c;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* SUMMARY */
+.cart-summary {
+    flex: 1;
+    background: #ffffff;
+    border: 1px solid rgba(247,148,29,0.35);
+    border-radius: 12px;
+    padding: 18px;
+    position: sticky;
+    top: 100px;
+}
+
+.cart-summary h3 {
+    margin-bottom: 14px;
+    font-size: 18px;
+}
+
+.summary-row,
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.summary-total {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.checkout-btn {
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+}
+/* =========================================
+   CART ITEM IMAGE SUPPORT
+========================================= */
+
+.cart-item-card {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+/* IMAGE BOX */
+.cart-item-image {
+    width: 110px;
+    height: 110px;
+    background: #f5f5f5;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid rgba(247,148,29,0.35);
+}
+
+.cart-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;   /* 🔥 grocery-style */
+}
+
+/* INFO */
+.cart-item-info {
+    flex: 2;
+}
+
+/* ACTIONS */
+.cart-item-actions {
+    flex: 1;
+    align-items: flex-end;
+}
+/* Reuse index centering for products page */
+.product-card .price-row {
+    text-align: center;
+}
+/* =========================================
+   REMOVE CATEGORY IMAGE BOX LINES
+========================================= */
+
+.fk-card {
+    border: none !important;
+    box-shadow: none !important;
+}
+/* =========================================================
+   MAHINZO – CENTERED SEARCH BAR (FINAL)
+========================================================= */
+
+.dookan-search {
+    display: flex;
+    align-items: center;
+
+    background: #ffffff;          /* ✅ WHITE INSIDE */
+    border-radius: 24px;
+    padding: 4px 6px 4px 14px;
+
+    height: 46px;
+    min-width: 420px;
+
+    border: 1px solid #e5e7eb;
+}
+
+/* search icon */
+.dookan-search i {
+    color: #6b7280;
+    font-size: 15px;
+    margin-right: 10px;
+}
+
+/* input */
+.dookan-search input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-size: 15px;
+    color: #1f2937;
+}
+
+/* 🔥 PURPLE SEARCH BUTTON */
+.dookan-search button {
+    background: var(--brand-purple);   /* ✅ YOUR THEME */
+    color: #ffffff;
+
+    border: none;
+    border-radius: 20px;
+
+    padding: 8px 22px;
+    margin-left: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* hover */
+.dookan-search button:hover {
+    background: #4a3285;   /* darker purple */
+}
+
+/* mobile */
+@media (max-width: 768px) {
+    .dookan-search {
+        min-width: 260px;
+        height: 42px;
+    }
+
+    .dookan-search button {
+        padding: 6px 14px;
+        font-size: 13px;
+    }
+}

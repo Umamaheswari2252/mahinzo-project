@@ -1,0 +1,32 @@
+
+
+RewriteEngine On
+RewriteBase /
+
+# Redirect old /frontend/ URLs to root (clean URLs)
+RewriteCond %{REQUEST_URI} ^/frontend/(.*)$
+RewriteCond %{REQUEST_URI} !^/frontend/assets/
+RewriteRule ^frontend/(.*)$ /$1 [R=301,L]
+
+# Admin alias: open backend admin login from /admin
+RewriteRule ^admin/?$ staff_management/admin_login.php [L,QSA]
+
+# Allow direct access to backend/admin folders
+RewriteRule ^(inventory_management|billing_management|delivery_management|order_management|payment_management|shop_category_management|location|scripts|report\ management)/ - [L]
+
+# Allow direct access to API, assets, uploads folders
+RewriteRule ^(api|uploads|vendor)/ - [L]
+
+# Map /assets/ to /frontend/assets/
+RewriteRule ^assets/(.*)$ frontend/assets/$1 [L]
+
+# Map /includes/ to /frontend/includes/
+RewriteRule ^includes/(.*)$ frontend/includes/$1 [L]
+
+# Exclude existing root-level files
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Map all other requests to frontend folder
+RewriteRule ^(.*)$ frontend/$1 [L]

@@ -1,0 +1,579 @@
+/* ============================
+   PREBOOKING MODAL STYLES
+============================ */
+
+.prebooking-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.prebooking-modal-overlay.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.prebooking-modal {
+    background: white;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+    position: relative;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.prebooking-modal-header {
+    padding: 24px;
+    border-bottom: 2px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.prebooking-modal-header h2 {
+    margin: 0;
+    font-size: 24px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.prebooking-modal-header h2 i {
+    color: #ff6600;
+}
+
+.prebooking-close-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #999;
+    cursor: pointer;
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.prebooking-close-btn:hover {
+    background: #f5f5f5;
+    color: #333;
+}
+
+.prebooking-modal-body {
+    padding: 24px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.prebooking-product-info {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    background: #f9f9f9;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.prebooking-product-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.prebooking-product-details {
+    flex: 1;
+}
+
+.prebooking-product-details h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.prebooking-product-details .tamil-name {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.prebooking-product-details .price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #4a0080;
+}
+
+.prebooking-form-group {
+    margin-bottom: 20px;
+}
+
+.prebooking-form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.prebooking-form-group label .required {
+    color: #ff0000;
+    margin-left: 4px;
+}
+
+.prebooking-form-group input[type="date"],
+.prebooking-form-group input[type="number"],
+.prebooking-form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.prebooking-form-group input:focus,
+.prebooking-form-group textarea:focus {
+    outline: none;
+    border-color: #4a0080;
+    box-shadow: 0 0 0 3px rgba(74, 0, 128, 0.1);
+}
+
+.prebooking-form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.prebooking-form-group .helper-text {
+    font-size: 13px;
+    color: #666;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.prebooking-form-group .helper-text i {
+    color: #ff6600;
+}
+
+.prebooking-variants {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.prebooking-variant-btn {
+    padding: 8px 16px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    color: #666;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.prebooking-variant-btn:hover {
+    border-color: #4a0080;
+    color: #4a0080;
+}
+
+.prebooking-variant-btn.active {
+    background: #4a0080;
+    color: white;
+    border-color: #4a0080;
+}
+
+.prebooking-quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.prebooking-quantity-btn {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #4a0080;
+    background: white;
+    color: #4a0080;
+    font-size: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.prebooking-quantity-btn:hover {
+    background: #4a0080;
+    color: white;
+}
+
+.prebooking-quantity-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.prebooking-quantity-input {
+    flex: 1;
+}
+
+.prebooking-amount-summary {
+    background: linear-gradient(135deg, #4a0080 0%, #6b0ba0 100%);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 24px 0;
+    color: white;
+}
+
+.prebooking-amount-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.prebooking-amount-row:last-child {
+    margin-bottom: 0;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.prebooking-amount-row span:first-child {
+    opacity: 0.9;
+}
+
+.prebooking-modal-footer {
+    padding: 24px;
+    border-top: 2px solid #f0f0f0;
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.prebooking-btn {
+    flex: 1;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.prebooking-btn-cancel {
+    background: #f5f5f5;
+    color: #666;
+}
+
+.prebooking-btn-cancel:hover {
+    background: #e0e0e0;
+}
+
+.prebooking-btn-submit {
+    background: linear-gradient(135deg, #4a0080 0%, #6b0ba0 100%);
+    color: white;
+}
+
+.prebooking-btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 0, 128, 0.3);
+}
+
+.prebooking-btn-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.prebooking-alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.prebooking-alert-info {
+    background: #e3f2fd;
+    color: #1976d2;
+    border-left: 4px solid #1976d2;
+}
+
+.prebooking-alert-warning {
+    background: #fff3cd;
+    color: #856404;
+    border-left: 4px solid #ffc107;
+}
+
+.prebooking-alert-success {
+    background: #d4edda;
+    color: #155724;
+    border-left: 4px solid #28a745;
+}
+
+.prebooking-alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid #dc3545;
+}
+
+@media (max-width: 576px) {
+    .prebooking-modal-overlay {
+        padding: 14px;
+    }
+
+    .prebooking-modal {
+        width: min(92vw, 420px);
+        max-height: min(86vh, 680px);
+        border-radius: 20px;
+    }
+    
+    .prebooking-modal-header,
+    .prebooking-modal-body,
+    .prebooking-modal-footer {
+        padding: 16px;
+    }
+
+    .prebooking-modal-header h2 {
+        font-size: clamp(18px, 4.8vw, 22px);
+        gap: 8px;
+    }
+    
+    .prebooking-product-info {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 500px) {
+    .prebooking-modal-overlay {
+        padding: 12px;
+    }
+
+    .prebooking-modal {
+        width: min(88vw, 360px);
+        max-width: 360px;
+        max-height: min(80vh, 620px);
+        border-radius: 18px;
+    }
+
+    .prebooking-modal-header,
+    .prebooking-modal-body,
+    .prebooking-modal-footer {
+        padding: 14px;
+    }
+
+    .prebooking-modal-header h2 {
+        font-size: clamp(15px, 5vw, 18px);
+        gap: 7px;
+    }
+
+    .prebooking-close-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 22px;
+    }
+
+    .prebooking-alert {
+        padding: 10px 12px;
+        gap: 8px;
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    .prebooking-product-info {
+        gap: 10px;
+        padding: 12px;
+        margin-bottom: 14px;
+        border-radius: 10px;
+    }
+
+    .prebooking-product-image {
+        width: 72px;
+        height: 72px;
+    }
+
+    .prebooking-product-details h3 {
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    .prebooking-product-details .tamil-name {
+        font-size: 12px;
+        margin-bottom: 6px;
+    }
+
+    .prebooking-product-details .price {
+        font-size: 17px;
+    }
+
+    .prebooking-form-group {
+        margin-bottom: 14px;
+    }
+
+    .prebooking-form-group label {
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+
+    .prebooking-form-group input[type="date"],
+    .prebooking-form-group input[type="number"],
+    .prebooking-form-group textarea {
+        padding: 10px;
+        font-size: 15px;
+        border-radius: 7px;
+    }
+
+    .prebooking-form-group textarea {
+        min-height: 68px;
+    }
+
+    .prebooking-form-group .helper-text {
+        font-size: 12px;
+        gap: 5px;
+        margin-top: 5px;
+    }
+
+    .prebooking-variants {
+        gap: 6px;
+        margin-bottom: 10px;
+    }
+
+    .prebooking-variant-btn {
+        padding: 7px 12px;
+        font-size: 12px;
+        border-radius: 7px;
+    }
+
+    .prebooking-quantity-controls {
+        gap: 8px;
+    }
+
+    .prebooking-quantity-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+        border-radius: 7px;
+    }
+
+    .prebooking-amount-summary {
+        padding: 14px;
+        margin: 16px 0;
+        border-radius: 10px;
+    }
+
+    .prebooking-amount-row {
+        margin-bottom: 6px;
+        font-size: 13px;
+    }
+
+    .prebooking-amount-row:last-child {
+        padding-top: 10px;
+        font-size: 17px;
+    }
+
+    .prebooking-modal-footer {
+        gap: 8px;
+    }
+
+    .prebooking-btn {
+        padding: 11px 10px;
+        font-size: 13px;
+        gap: 6px;
+        border-radius: 7px;
+    }
+}
+
+/* ============================
+   PREBOOKING ACTION BUTTON (PRODUCT CARDS)
+============================ */
+
+.prebooking-action-btn {
+    width: 100%;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #ff6600 0%, #ff8833 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+}
+
+.prebooking-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 102, 0, 0.4);
+    background: linear-gradient(135deg, #ff5500 0%, #ff7722 100%);
+}
+
+.prebooking-action-btn:active {
+    transform: translateY(0);
+}
+
+.prebooking-action-btn i {
+    font-size: 16px;
+}
+
+/* Hide normal Add to Cart for prebooking products */
+.product-card.is-prebooking .add-to-cart-btn,
+.product-card.is-prebooking .product-add-to-cart {
+    display: none !important;
+}

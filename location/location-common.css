@@ -1,0 +1,44 @@
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(91, 43, 180, 0.18);
+    background: linear-gradient(135deg, #ffffff 0%, #f7f2ff 100%);
+    color: #3c1c7f;
+    text-decoration: none;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px rgba(60, 28, 127, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.back-btn:hover {
+    background: #f3ebff;
+    color: #2c1468;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(60, 28, 127, 0.18);
+}
+
+.back-btn:focus-visible {
+    outline: 3px solid rgba(91, 43, 180, 0.22);
+    outline-offset: 2px;
+}
+
+.mhz-page-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 768px) {
+    .mhz-page-actions {
+        align-items: flex-start;
+    }
+}

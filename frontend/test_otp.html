@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test OTP Send</title>
+</head>
+<body>
+    <h2>Direct OTP Test</h2>
+    <form id="testForm">
+        <input type="text" id="mobile" value="9384412743" placeholder="Mobile Number">
+        <button type="submit">Send OTP</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+    document.getElementById('testForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const mobile = document.getElementById('mobile').value;
+        const resultDiv = document.getElementById('result');
+        
+        resultDiv.innerHTML = 'Sending...';
+        
+        try {
+            const response = await fetch('ajax/send_otp.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'mobile=' + encodeURIComponent(mobile)
+            });
+            
+            const data = await response.json();
+            
+            resultDiv.innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            console.log('Response:', data);
+            
+        } catch (error) {
+            resultDiv.innerHTML = '<pre style="color:red;">Error: ' + error.message + '</pre>';
+            console.error('Error:', error);
+        }
+    });
+    </script>
+</body>
+</html>
